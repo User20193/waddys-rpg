@@ -13,25 +13,43 @@ The plan is to grow this incrementally — each new feature lands in its own pul
 
 ## Install & run
 
+The game's source lives in `src/game/`, so the package needs to be installed
+into your environment (`pip install -e .`) for `python -m game` to find it.
+A plain `pip install -r requirements.txt` is **not enough**.
+
+### Linux / macOS
+
 ```bash
-# 1. Clone the repo
 git clone https://github.com/User20193/waddys-rpg.git
 cd waddys-rpg
-
-# 2. (Recommended) create a virtual environment
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the game
+source .venv/bin/activate
+pip install -e .
 python -m game
 ```
 
 On Linux you may also need SDL2 system libraries (Pygame ships its own on most
 distros, but if you hit `libSDL2`-related errors, install:
 `sudo apt-get install libsdl2-2.0-0 libsdl2-image-2.0-0 libsdl2-mixer-2.0-0 libsdl2-ttf-2.0-0`).
+
+### Windows (cmd or PowerShell)
+
+In **cmd.exe**:
+
+```cmd
+git clone https://github.com/User20193/waddys-rpg.git
+cd waddys-rpg
+python -m venv .venv
+.venv\Scripts\activate
+pip install -e .
+python -m game
+```
+
+In **PowerShell** the activate line is `.\.venv\Scripts\Activate.ps1` instead;
+everything else is identical. Do **not** use `source` on Windows — it's a
+Linux-only command. If `pip install -e .` complains it can't open
+`requirements.txt`, you're in the wrong directory — `cd` into the folder that
+contains `pyproject.toml`.
 
 ## Controls
 
